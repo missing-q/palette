@@ -16,6 +16,7 @@ import { ColorRoll } from './dice/roll.mjs';
 import { addToHand, handleColorCommand } from './dice/command.mjs';
 //import token classes
 import { PaletteToken } from './token/base-token.mjs';
+import { PaletteTokenHUD } from './token/token-hud.mjs';
 const collections = foundry.documents.collections;
 const sheets = foundry.appv1.sheets;
 
@@ -102,6 +103,8 @@ Hooks.once('init', function () {
 
   //register token
   CONFIG.Token.objectClass = PaletteToken;
+  //register token hud
+  CONFIG.Token.hudClass = PaletteTokenHUD;
 
   //register handlebars helpers
   PaletteHbsHelpers.init();
