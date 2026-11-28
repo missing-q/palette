@@ -1,18 +1,22 @@
 // Import document classes.
 import { PaletteActor } from './documents/actor.mjs';
 import { PaletteItem } from './documents/item.mjs';
+import { PaletteCombatant } from './documents/combatant.mjs';
 // Import sheet classes.
 import { PaletteActorSheet } from './sheets/actor-sheet.mjs';
 import { PaletteItemSheet } from './sheets/item-sheet.mjs';
 // Import helper/utility classes and constants.
 import { PALETTE } from './helpers/config.mjs';
+import { PaletteHbsHelpers } from './helpers/handlebars.mjs';
 // Import DataModel classes
 import * as models from './data/_module.mjs';
 //import color dice and command
 import { ColorDie } from './dice/die.mjs';
 import { ColorRoll } from './dice/roll.mjs';
 import { addToHand, handleColorCommand } from './dice/command.mjs';
-
+//import token classes
+import { PaletteToken } from './token/base-token.mjs';
+import { PaletteTokenHUD } from './token/token-hud.mjs';
 const collections = foundry.documents.collections;
 const sheets = foundry.appv1.sheets;
 
@@ -67,6 +71,8 @@ Hooks.once('init', function () {
     spell: models.PaletteSpell,
     hue : models.PaletteHue,
   };
+   //register combatant class 
+  CONFIG.Combatant.documentClass = PaletteCombatant
 
   // Active Effects are never copied to the Actor,
   // but will still apply to the Actor from within the Item
@@ -94,6 +100,14 @@ Hooks.once('init', function () {
       rgx: /^\/rc(?:\s+(\d+)(h?|c?))?\s*$/i, //fuck regex all my homies hate regex
       fn: handleColorCommand,
   };
+
+  //register token
+  CONFIG.Token.objectClass = PaletteToken;
+  //register token hud
+  CONFIG.Token.hudClass = PaletteTokenHUD;
+
+  //register handlebars helpers
+  PaletteHbsHelpers.init();
 
 });
 
